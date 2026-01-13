@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Painel FF com Login</title>
+
+<style>
+body {
+    background: #0f172a;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+#loginBox {
+    max-width: 360px;
+    margin: 80px auto;
+    background: #020617;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+#loginBox h2, h1 {
+    color: #38bdf8;
+    text-align: center;
+}
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 12px;
+    font-size: 16px;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #38bdf8;
+    color: #000;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+button:hover { background: #0ea5e9; }
+.box {
+    background: #020617;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+label { display: block; margin-top: 10px; }
+input[type=range] { width: 100%; }
+.value { color: #22c55e; font-weight: bold; }
+.copy { background: #22c55e; }
+.copy:hover { background: #16a34a; }
+#painel { display: none; }
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginBox">
+    <h2>🔒 Login Painel FF</h2>
+    <input id="user" placeholder="Usuário">
+    <input id="senha" type="password" placeholder="Senha">
+    <button onclick="login()">Entrar</button>
+</div>
+
+<!-- PAINEL -->
+<div id="painel">
+<h1>🎯 Painel FF – Sensibilidade (0–200)</h1>
+
+<div class="box">
+    <label>Geral: <span class="value" id="g">150</span></label>
+    <input type="range" min="0" max="200" value="150" oninput="g.innerText=this.value">
+
+    <label>Red Dot: <span class="value" id="r">145</span></label>
+    <input type="range" min="0" max="200" value="145" oninput="r.innerText=this.value">
+
+    <label>2x Scope: <span class="value" id="x2">135</span></label>
+    <input type="range" min="0" max="200" value="135" oninput="x2.innerText=this.value">
+
+    <label>4x Scope: <span class="value" id="x4">120</span></label>
+    <input type="range" min="0" max="200" value="120" oninput="x4.innerText=this.value">
+
+    <label>AWM Scope: <span class="value" id="awm">95</span></label>
+    <input type="range" min="0" max="200" value="95" oninput="awm.innerText=this.value">
+
+    <label>Olhadinha: <span class="value" id="ol">110</span></label>
+    <input type="range" min="0" max="200" value="110" oninput="ol.innerText=this.value">
+</div>
+
+<button onclick="gerarSensi()">🎲 Gerar Nova Sensi</button>
+<button class="copy" onclick="copiar()">📋 Copiar Sensibilidade</button>
+</div>
+
+<script>
+// LOGIN
+function login() {
+    if (["APK26","ADM2667"].includes(user.value) && senha.value==="ADM26") {
+        loginBox.style.display="none";
+        painel.style.display="block";
+    } else alert("❌ Usuário ou senha inválidos!");
+}
+
+// RANDOM
+function rand(min,max){
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+// GERAR SENSI (0–200)
+function gerarSensi(){
+    set(
+        rand(140,200), // Geral
+        rand(130,195), // Red Dot
+        rand(120,185), // 2x
+        rand(100,170), // 4x
+        rand(80,150),  // AWM
+        rand(100,170)  // Olhadinha
+    );
+}
+
+// SET
+function set(a,b,c,d,e,f){
+    const inputs=document.querySelectorAll("input[type=range]");
+    [g,r,x2,x4,awm,ol].forEach((el,i)=>el.innerText=[a,b,c,d,e,f][i]);
+    [a,b,c,d,e,f].forEach((v,i)=>inputs[i].value=v);
+}
+
+// COPIAR
+function copiar(){
+    navigator.clipboard.writeText(
+`🎯 Sensibilidade FF (Atualizada)
+
+Geral: ${g.innerText}
+Red Dot: ${r.innerText}
+2x Scope: ${x2.innerText}
+4x Scope: ${x4.innerText}
+AWM Scope: ${awm.innerText}
+Olhadinha: ${ol.innerText}`
+    ).then(()=>alert("✅ Sensibilidade copiada!"));
+}
+</script>
+
+</body>
+</html>
